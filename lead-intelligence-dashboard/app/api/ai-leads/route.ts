@@ -4,7 +4,6 @@ import { FirecrawlClient } from '@mendable/firecrawl-js'
 import { AILead } from '@/lib/ai-leads-data'
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
-const firecrawl = new FirecrawlClient({ apiKey: process.env.FIRECRAWL_API_KEY! })
 
 const SEARCH_QUERIES = [
   'empresas fintech México transformación digital identidad usuarios 2025',
@@ -13,6 +12,7 @@ const SEARCH_QUERIES = [
 ]
 
 export async function GET() {
+  const firecrawl = new FirecrawlClient({ apiKey: process.env.FIRECRAWL_API_KEY! })
   try {
     // 1) Scrape search results from multiple queries
     const allSnippets: string[] = []
