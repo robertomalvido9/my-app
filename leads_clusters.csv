@@ -1,0 +1,41 @@
+﻿Cluster,Cluster_Label,ID,Empresa,Sector,País,Ciudad,Empleados,Contacto,Cargo,Email,Score,Prioridad,Deal_USD
+0,GROWTH - Score medio-alto con potencial,1,Bancolombia,Banca,Colombia,Medellín,28000,Carlos Martínez,Director de Innovación Digital,c.martinez@bancolombia.com,95,HIGH,45000
+0,GROWTH - Score medio-alto con potencial,3,Ecopetrol,Energía / Oil & Gas,Colombia,Bogotá,10000,Alejandro García,VP Transformación Digital,a.garcia@ecopetrol.com.co,90,HIGH,65000
+0,GROWTH - Score medio-alto con potencial,4,Avianca,Aerolíneas,Colombia,Bogotá,8000,Jorge Ramírez,Director de Innovación,j.ramirez@avianca.com,88,HIGH,40000
+0,GROWTH - Score medio-alto con potencial,15,BBVA México,Banca,México,CDMX,25000,Isabella Moreno,Director de Innovación IA,i.moreno@bbva.mx,88,HIGH,55000
+0,GROWTH - Score medio-alto con potencial,20,Banorte,Banca,México,Monterrey,28000,Ricardo Lozano,CDO – Chief Digital Officer,r.lozano@banorte.com,86,HIGH,58000
+0,GROWTH - Score medio-alto con potencial,7,Davivienda,Banca,Colombia,Bogotá,13000,Catalina Vargas,CDO – Chief Data Officer,c.vargas@davivienda.com,85,HIGH,42000
+0,GROWTH - Score medio-alto con potencial,16,Cemex,Manufactura,México,Monterrey,43000,Francisco López,Chief Digital & IT Officer,fj.lopez@cemex.com,85,HIGH,70000
+0,GROWTH - Score medio-alto con potencial,21,LATAM Airlines,Aerolíneas,Chile,Santiago,32000,Andrés Fuentes,Director Digital & Data,a.fuentes@latam.com,84,HIGH,62000
+0,GROWTH - Score medio-alto con potencial,8,Cementos Argos,Manufactura,Colombia,Medellín,6500,Luis F. Montoya,Gerente de Innovación,lf.montoya@argos.co,82,HIGH,38000
+0,GROWTH - Score medio-alto con potencial,24,Banco Santander Chile,Banca,Chile,Santiago,9000,Camila Soto,Director de Innovación,c.soto@santander.cl,82,HIGH,40000
+0,GROWTH - Score medio-alto con potencial,9,Grupo Nutresa,Alimentos y Bebidas,Colombia,Medellín,45000,Adriana Restrepo,VP Digital y Tecnología,a.restrepo@grupnutresa.com,80,HIGH,52000
+0,GROWTH - Score medio-alto con potencial,18,Liverpool,Retail,México,CDMX,35000,Sofía Martínez,Gerente Digital & e-Commerce,s.martinez@liverpool.com.mx,80,HIGH,45000
+0,GROWTH - Score medio-alto con potencial,38,Copa Airlines,Aerolíneas,Panamá,Ciudad de Panamá,9500,Roberto Morales,Director Transformación Digital,r.morales@copaair.com,79,HIGH,42000
+0,GROWTH - Score medio-alto con potencial,39,Interbank Perú,Banca,Perú,Lima,8000,Lucía Mendoza,Gerente de Innovación,l.mendoza@interbank.pe,78,HIGH,36000
+0,GROWTH - Score medio-alto con potencial,36,Naturgy,Energía,España,Barcelona,7200,Pilar Sanz,CDO – Chief Digital Officer,p.sanz@naturgy.com,77,HIGH,55000
+1,HIGH VALUE - Score alto y gran empresa,32,Santander España,Banca,España,Madrid,200000,Miguel López,VP Transformación IA,ml.lopez@santander.com,92,HIGH,120000
+1,HIGH VALUE - Score alto y gran empresa,33,Telefónica España,Telecomunicaciones,España,Madrid,110000,Carmen Ruiz,Chief AI Officer,c.ruiz@telefonica.com,89,HIGH,95000
+1,HIGH VALUE - Score alto y gran empresa,34,Inditex (Zara),Retail / Moda,España,A Coruña,162000,Beatriz González,Director Innovación Tecnológica,b.gonzalez@inditex.com,85,HIGH,100000
+1,HIGH VALUE - Score alto y gran empresa,26,Cencosud,Retail / Finanzas,Chile,Santiago,130000,Verónica Pérez,CTO Retail,v.perez@cencosud.com,84,HIGH,85000
+1,HIGH VALUE - Score alto y gran empresa,17,Grupo Bimbo,Alimentos,México,CDMX,140000,Daniel Hernández,Director de Innovación Digital,d.hernandez@grupobimbo.com,83,HIGH,80000
+2,HIGH VALUE - Score alto y gran empresa,2,Grupo Sura,Seguros / Finanzas,Colombia,Medellín,46000,María F. López,Chief Digital Officer,mf.lopez@gruposura.com,92,HIGH,55000
+2,HIGH VALUE - Score alto y gran empresa,27,MercadoLibre,E-commerce / Fintech,Argentina,Buenos Aires,45000,Santiago Ponce,VP de AI & Data,s.ponce@mercadolibre.com,90,HIGH,90000
+2,HIGH VALUE - Score alto y gran empresa,23,Codelco,Minería,Chile,Santiago,14000,Ricardo Núñez,VP Transformación Digital,r.nunez@codelco.com,89,HIGH,75000
+2,HIGH VALUE - Score alto y gran empresa,30,Globant,Tech / Consultoría,Argentina,Buenos Aires,27000,Ezequiel Torres,Director AI Practice,e.torres@globant.com,88,HIGH,65000
+2,HIGH VALUE - Score alto y gran empresa,5,Grupo Éxito,Retail,Colombia,Medellín,35000,Paula Herrera,Gerente Transformación Digital,p.herrera@grupoexito.com,87,HIGH,50000
+2,HIGH VALUE - Score alto y gran empresa,11,Rappi,Tech / Delivery,Colombia,Bogotá,5000,Andrea Vargas,VP de AI Engineering,a.vargas@rappi.com,87,HIGH,48000
+2,HIGH VALUE - Score alto y gran empresa,6,Claro Colombia,Telecomunicaciones,Colombia,Bogotá,15000,Roberto Peñaloza,Director de Tecnología,r.penaloza@claro.com.co,86,HIGH,48000
+2,HIGH VALUE - Score alto y gran empresa,22,Falabella,Retail / Finanzas,Chile,Santiago,60000,Javiera Rojas,Chief Technology Officer,j.rojas@falabella.com,86,HIGH,58000
+2,HIGH VALUE - Score alto y gran empresa,37,MAPFRE,Seguros,España,Madrid,35000,Antonio Jiménez,Director Digital e Innovación,a.jimenez@mapfre.com,83,HIGH,60000
+2,HIGH VALUE - Score alto y gran empresa,25,Sonda,TI / Consultoría,Chile,Santiago,22000,Rodrigo Contreras,VP de Soluciones IA,r.contreras@sonda.com,82,HIGH,45000
+2,HIGH VALUE - Score alto y gran empresa,28,YPF,Energía / Oil & Gas,Argentina,Buenos Aires,18000,Gustavo Rodríguez,Gerente Transformación Digital,g.rodriguez@ypf.com,81,HIGH,68000
+2,HIGH VALUE - Score alto y gran empresa,35,El Corte Inglés,Retail,España,Madrid,87000,Javier Blanco,Director Transformación Digital,j.blanco@elcorteingles.es,80,HIGH,65000
+2,HIGH VALUE - Score alto y gran empresa,10,EPM,Utilities / Energía,Colombia,Medellín,15000,Hernando Castro,Gerente Transformación Digital,h.castro@epm.com.co,78,HIGH,60000
+2,HIGH VALUE - Score alto y gran empresa,29,Telecom Argentina,Telecomunicaciones,Argentina,Buenos Aires,16000,Florencia Molina,Chief Digital Officer,f.molina@telecom.com.ar,78,HIGH,42000
+3,"NURTURE - Score bajo, cultivar relacion",14,Universidad de los Andes,Educación Superior,Colombia,Bogotá,4000,Carlos A. Ospina,Vicerrector Digital,c.ospina@uniandes.edu.co,76,MEDIUM,25000
+3,"NURTURE - Score bajo, cultivar relacion",12,Porvenir (AFP),Pensiones / Finanzas,Colombia,Bogotá,3500,Mauricio Guzmán,Director de Tecnología,m.guzman@porvenir.com.co,75,MEDIUM,28000
+3,"NURTURE - Score bajo, cultivar relacion",19,Televisa Univisión,Media / Entretenimiento,México,CDMX,12000,Valentina Cruz,VP Transformación Digital,v.cruz@televisaunivision.com,75,MEDIUM,40000
+3,"NURTURE - Score bajo, cultivar relacion",31,Grupo Clarín,Media / Digital,Argentina,Buenos Aires,7000,Natalia Álvarez,Director Transformación Digital,n.alvarez@grupoclarin.com,74,MEDIUM,30000
+3,"NURTURE - Score bajo, cultivar relacion",13,Alpina,Alimentos / Lácteos,Colombia,Bogotá,8000,Sandra Bermúdez,Gerente de Innovación,s.bermudez@alpina.com,72,MEDIUM,28000
+3,"NURTURE - Score bajo, cultivar relacion",40,Terpel,Energía / Retail,Colombia,Bogotá,4000,Mariana Castro,VP de Transformación Digital,m.castro@terpel.com,71,MEDIUM,24000

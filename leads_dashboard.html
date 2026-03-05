@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Leads Intelligence — Clusters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #06090F;
+      --bg2: #0B1018;
+      --bg3: #111827;
+      --border: rgba(255,255,255,0.07);
+      --text: #E8EDF5;
+      --muted: #5A6478;
+      --c0: #00E5FF;  /* CRECIMIENTO - cyan */
+      --c1: #FFB800;  /* ÉLITE - gold */
+      --c2: #BF5AF2;  /* ALTO VALOR - violet */
+      --c3: #30D158;  /* POTENCIAL - green */
+      --font-head: 'Syne', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    html { font-size: 14px; scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Atmospheric grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Radial glow */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(ellipse at center,
+        rgba(0,100,200,0.08) 0%,
+        transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────────── */
+    header {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      background: rgba(6,9,15,0.9);
+      backdrop-filter: blur(20px);
+    }
+
+    .logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--c0);
+      box-shadow: 0 0 12px var(--c0);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 32px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .header-stat span {
+      color: var(--text);
+      font-weight: 500;
+      margin-left: 6px;
+    }
+
+    .header-badge {
+      font-size: 0.65rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.2);
+      color: var(--c0);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ─── MAIN ─────────────────────────────────────────────── */
+    main {
+      position: relative;
+      z-index: 1;
+      padding: 32px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* ─── PAGE TITLE ─────────────────────────────────────── */
+    .page-title {
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .page-title h1 {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 2rem;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .page-title h1 em {
+      font-style: normal;
+      color: var(--c0);
+    }
+
+    .page-subtitle {
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .algo-badge {
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    .algo-badge strong {
+      color: var(--text);
+      display: block;
+      font-size: 0.72rem;
+    }
+
+    /* ─── CLUSTER CARDS ─────────────────────────────────── */
+    .cluster-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .cluster-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cluster-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+
+    .cluster-card[data-c="0"]::before { background: var(--c0); box-shadow: 0 0 12px var(--c0); }
+    .cluster-card[data-c="1"]::before { background: var(--c1); box-shadow: 0 0 12px var(--c1); }
+    .cluster-card[data-c="2"]::before { background: var(--c2); box-shadow: 0 0 12px var(--c2); }
+    .cluster-card[data-c="3"]::before { background: var(--c3); box-shadow: 0 0 12px var(--c3); }
+
+    .cluster-card:hover {
+      border-color: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    .cluster-card.active {
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .cluster-card[data-c="0"].active { box-shadow: 0 0 30px rgba(0,229,255,0.12); }
+    .cluster-card[data-c="1"].active { box-shadow: 0 0 30px rgba(255,184,0,0.12); }
+    .cluster-card[data-c="2"].active { box-shadow: 0 0 30px rgba(191,90,242,0.12); }
+    .cluster-card[data-c="3"].active { box-shadow: 0 0 30px rgba(48,209,88,0.12); }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .cluster-id {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .cluster-name {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .cluster-card[data-c="0"] .cluster-name { color: var(--c0); }
+    .cluster-card[data-c="1"] .cluster-name { color: var(--c1); }
+    .cluster-card[data-c="2"] .cluster-name { color: var(--c2); }
+    .cluster-card[data-c="3"] .cluster-name { color: var(--c3); }
+
+    .cluster-count {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 2.4rem;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      opacity: 0.15;
+    }
+
+    .card-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .card-metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-label {
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .metric-val {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .leads-bar {
+      margin-top: 14px;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .leads-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    .cluster-card[data-c="0"] .leads-bar-fill { background: var(--c0); }
+    .cluster-card[data-c="1"] .leads-bar-fill { background: var(--c1); }
+    .cluster-card[data-c="2"] .leads-bar-fill { background: var(--c2); }
+    .cluster-card[data-c="3"] .leads-bar-fill { background: var(--c3); }
+
+    /* ─── CHARTS ROW ─────────────────────────────────────── */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .panel {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .panel-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel-hint {
+      font-size: 0.6rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      letter-spacing: 0.04em;
+    }
+
+    .right-panels {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ─── FILTER BAR ─────────────────────────────────────── */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .filter-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+    .filter-btn.active-f { color: var(--bg); }
+
+    .filter-btn[data-f="all"].active-f { background: var(--text); border-color: var(--text); }
+    .filter-btn[data-f="0"].active-f { background: var(--c0); border-color: var(--c0); }
+    .filter-btn[data-f="1"].active-f { background: var(--c1); border-color: var(--c1); }
+    .filter-btn[data-f="2"].active-f { background: var(--c2); border-color: var(--c2); }
+    .filter-btn[data-f="3"].active-f { background: var(--c3); border-color: var(--c3); }
+
+    .search-input {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      padding: 5px 12px;
+      width: 200px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus { border-color: rgba(0,229,255,0.3); }
+
+    .sort-select {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      padding: 5px 10px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* ─── TABLE ─────────────────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+    }
+
+    thead th {
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    thead th:hover { color: var(--text); }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.15s;
+    }
+
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+    tbody td {
+      padding: 10px 14px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .td-empresa {
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: -0.01em;
+    }
+
+    .cluster-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.58rem;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .cluster-pill[data-c="0"] { color: var(--c0); background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.2); }
+    .cluster-pill[data-c="1"] { color: var(--c1); background: rgba(255,184,0,0.08); border: 1px solid rgba(255,184,0,0.2); }
+    .cluster-pill[data-c="2"] { color: var(--c2); background: rgba(191,90,242,0.08); border: 1px solid rgba(191,90,242,0.2); }
+    .cluster-pill[data-c="3"] { color: var(--c3); background: rgba(48,209,88,0.08); border: 1px solid rgba(48,209,88,0.2); }
+
+    .pill-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .cluster-pill[data-c="0"] .pill-dot { background: var(--c0); }
+    .cluster-pill[data-c="1"] .pill-dot { background: var(--c1); }
+    .cluster-pill[data-c="2"] .pill-dot { background: var(--c2); }
+    .cluster-pill[data-c="3"] .pill-dot { background: var(--c3); }
+
+    .score-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-bar {
+      width: 60px; height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    .score-num {
+      font-weight: 600;
+      min-width: 26px;
+    }
+
+    .deal-val {
+      font-weight: 500;
+    }
+
+    .email-link {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .email-link:hover { color: var(--c0); }
+
+    td.td-muted { color: var(--muted); }
+
+    .emp-val {
+      color: var(--muted);
+    }
+
+    /* ─── COUNTRY CHART ─────────────────────────────────── */
+    .country-chart-row {
+      margin-bottom: 28px;
+    }
+
+    /* ─── TOOLTIP ────────────────────────────────────────── */
+    #tooltip {
+      position: fixed;
+      z-index: 1000;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.72rem;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+      max-width: 260px;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.62rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cluster-card { animation: fadeUp 0.5s ease both; }
+    .cluster-card:nth-child(1) { animation-delay: 0.05s; }
+    .cluster-card:nth-child(2) { animation-delay: 0.12s; }
+    .cluster-card:nth-child(3) { animation-delay: 0.19s; }
+    .cluster-card:nth-child(4) { animation-delay: 0.26s; }
+
+    .panel { animation: fadeUp 0.5s 0.3s ease both; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .charts-row { grid-template-columns: 1fr; }
+      .cluster-grid { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── HEADER ─────────────────────────────────────────── -->
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    AI LEADS INTELLIGENCE
+  </div>
+  <div class="header-stats">
+    <div class="header-stat">Total leads <span id="hdr-total">40</span></div>
+    <div class="header-stat">Pipeline <span id="hdr-pipe">$2.1M</span></div>
+    <div class="header-stat">Score promedio <span id="hdr-score">84.1</span></div>
+    <div class="header-stat">Países <span>8</span></div>
+  </div>
+  <div class="header-badge">K-Means · k=4 clusters</div>
+</header>
+
+<!-- ─── MAIN ─────────────────────────────────────────────── -->
+<main>
+
+  <!-- Page title -->
+  <div class="page-title">
+    <div>
+      <h1>Clusterización de <em>Leads IA</em></h1>
+      <p class="page-subtitle">40 empresas · 8 países · LATAM &amp; España · 2026</p>
+    </div>
+    <div class="algo-badge">
+      <strong>K-Means Clustering</strong>
+      Features: Score · Deal USD · Empleados · Sector · País · Prioridad
+    </div>
+  </div>
+
+  <!-- Cluster Cards -->
+  <div class="cluster-grid">
+    <div class="cluster-card" data-c="0" onclick="filterTable(0)">
+      <div class="card-top">
+        <div>
+          <div class="cluster-id">Cluster 0</div>
+          <div class="cluster-name">CRECIMIENTO</div>
+        </div>
+        <div class="cluster-count">15</div>
+      </div>
+      <div class="card-metrics">
+        <div class="card-metric">
+          <div class="metric-label">Score medio</div>
+          <div class="metric-val">84.1</div>
+        </div>
+        <div class="card-metric">
+          <div class="metric-label">Deal medio</div>
+          <div class="metric-val">$49.7K</div>
+        </div>
+        <div class="card-metric">
+          <div class="metric-label">Empleados prom.</div>
+          <div class="metric-val">20,480</div>
+        </div>
+        <div class="card-metric">
+          <div class="metric-label">Países</div>
+          <div class="metric-val">6</div>
+        </div>
+      </div>
+      <div class="leads-bar"><div class="leads-bar-fill" style="width:37.5%"></div></div>
+    </div>
+
+    <div class="cluster-card" data-c="1" onclick="filterTable(1)">
+      <div class="card-top">
+        <div>
+          <div class="cluster-id">Cluster 1</div>
+          <div class="cluster-name">CORPORACIONES ÉLITE</div>
+        </div>
+        <div class="cluster-count">5</div>
+      </div>
+      <div class="card-metrics">
+        <div class="card-metric">
+          <div class="metric-label">Score medio</div>
+          <div class="metric-val">86.6</div>
+        </div>
+        <div class="card-metric">
+          <div class="metric-label">Deal medio</div>
+          <div class="metric-val">$96.0K</div>
+        </div>
+        <div class="card-metric">
+          <div class="metric-label">Empleados prom.</div>
+          <div class="metric-val">148,400</div>
+        </div>
+        <div class="card-metric">
+          <div class="metric-label">Países</div>
+          <div class="metric-val">3</div>
+        </div>
+      </div>
+      <div class="leads-bar"><div class="leads-bar-fill" style="width:12.5%"></div></div>
+    </div>
+
+    <div class="cluster-card" data-c="2" onclick="filterTable(2)">
+      <div class="card-top">
+        <div>
+          <div class="cluster-id">Cluster 2</div>
+          <div class="cluster-name">ALTO VALOR</div>
+        </div>
+        <div class="cluster-count">14</div>
+      </div>
+      <div class="card-metrics">
+        <div class="card-metric">
+          <div class="metric-label">Score medio</div>
+          <div class="metric-val">85.1</div>
+        </div>
+        <div class="card-metric">
+          <div class="metric-label">Deal medio</div>
+          <div class="metric-val">$59.2K</div>
+        </div>
+        <div class="card-metric">
+          <div class="metric-label">Empleados prom.</div>
+          <div class="metric-val">31,429</div>
+        </div>
+        <div class="card-metric">
+          <div class="metric-label">Países</div>
+          <div class="metric-val">5</div>
+        </div>
+      </div>
+      <div class="leads-bar"><div class="leads-bar-fill" style="width:35%"></div></div>
+    </div>
+
+    <div class="cluster-card" data-c="3" onclick="filterTable(3)">
+      <div class="card-top">
+        <div>
+          <div class="cluster-id">Cluster 3</div>
+          <div class="cluster-name">POTENCIAL LATENTE</div>
+        </div>
+        <div class="cluster-count">6</div>
+      </div>
+      <div class="card-metrics">
+        <div class="card-metric">
+          <div class="metric-label">Score medio</div>
+          <div class="metric-val">73.8</div>
+        </div>
+        <div class="card-metric">
+          <div class="metric-label">Deal medio</div>
+          <div class="metric-val">$29.2K</div>
+        </div>
+        <div class="card-metric">
+          <div class="metric-label">Empleados prom.</div>
+          <div class="metric-val">6,417</div>
+        </div>
+        <div class="card-metric">
+          <div class="metric-label">Países</div>
+          <div class="metric-val">3</div>
+        </div>
+      </div>
+      <div class="leads-bar"><div class="leads-bar-fill" style="width:15%"></div></div>
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="charts-row">
+    <!-- Scatter -->
+    <div class="panel">
+      <div class="panel-title">Score vs Deal USD <span style="font-size:0.62rem;color:var(--muted);font-family:var(--font-mono);font-weight:400">Tamaño = empleados</span></div>
+      <div class="panel-hint">Hover sobre cada burbuja para ver detalles · Click para filtrar la tabla</div>
+      <div id="scatter" style="height:380px"></div>
+    </div>
+
+    <!-- Right panels -->
+    <div class="right-panels">
+      <div class="panel">
+        <div class="panel-title">Distribución de clusters</div>
+        <div class="panel-hint">Porcentaje del total de leads</div>
+        <div id="donut" style="height:160px"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Deal promedio por cluster</div>
+        <div class="panel-hint">USD — comparativa entre segmentos</div>
+        <div id="bar" style="height:160px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Country Row -->
+  <div class="country-chart-row">
+    <div class="panel">
+      <div class="panel-title">Pipeline por país &amp; cluster</div>
+      <div class="panel-hint">Suma de Deal USD · Click en leyenda para toggle</div>
+      <div id="country-chart" style="height:220px"></div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="panel">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+      <div class="panel-title" style="margin-bottom:0">Leads — Vista detallada</div>
+      <div id="row-count" style="font-size:0.65rem;color:var(--muted)"></div>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Cluster:</span>
+      <button class="filter-btn active-f" data-f="all" onclick="filterTable('all')">Todos</button>
+      <button class="filter-btn" data-f="0" onclick="filterTable(0)">0 · Crecimiento</button>
+      <button class="filter-btn" data-f="1" onclick="filterTable(1)">1 · Élite</button>
+      <button class="filter-btn" data-f="2" onclick="filterTable(2)">2 · Alto Valor</button>
+      <button class="filter-btn" data-f="3" onclick="filterTable(3)">3 · Potencial</button>
+      <input class="search-input" id="search" type="text" placeholder="Buscar empresa, país...">
+      <select class="sort-select" id="sort-sel" onchange="applySort()">
+        <option value="score-desc">Score ↓</option>
+        <option value="deal-desc">Deal ↓</option>
+        <option value="emp-desc">Empleados ↓</option>
+        <option value="cluster-asc">Cluster ↑</option>
+        <option value="empresa-asc">Empresa A→Z</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table id="leads-table">
+        <thead>
+          <tr>
+            <th onclick="toggleSort('cluster')">Cluster</th>
+            <th onclick="toggleSort('empresa')">Empresa</th>
+            <th onclick="toggleSort('sector')">Sector</th>
+            <th onclick="toggleSort('pais')">País</th>
+            <th onclick="toggleSort('empleados')">Empleados</th>
+            <th onclick="toggleSort('contacto')">Contacto</th>
+            <th>Cargo</th>
+            <th>Email</th>
+            <th onclick="toggleSort('score')">Score</th>
+            <th onclick="toggleSort('deal')">Deal USD</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  AI Leads Intelligence Dashboard · K-Means Clustering · 40 Leads · 2026 · Generado con datos reales de prospección
+</footer>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────
+const CLUSTER_NAMES = ["CRECIMIENTO","CORPORACIONES ÉLITE","ALTO VALOR","POTENCIAL LATENTE"];
+const CLUSTER_COLORS = ["#00E5FF","#FFB800","#BF5AF2","#30D158"];
+const CLUSTER_BG = ["rgba(0,229,255,0.12)","rgba(255,184,0,0.12)","rgba(191,90,242,0.12)","rgba(48,209,88,0.12)"];
+
+const leads = [
+  {c:0,e:"Bancolombia",s:"Banca",p:"Colombia",ci:"Medellín",emp:28000,ct:"Carlos Martínez",cg:"Director de Innovación Digital",em:"c.martinez@bancolombia.com",sc:95,d:45000},
+  {c:0,e:"Ecopetrol",s:"Energía / Oil & Gas",p:"Colombia",ci:"Bogotá",emp:10000,ct:"Alejandro García",cg:"VP Transformación Digital",em:"a.garcia@ecopetrol.com.co",sc:90,d:65000},
+  {c:0,e:"Avianca",s:"Aerolíneas",p:"Colombia",ci:"Bogotá",emp:8000,ct:"Jorge Ramírez",cg:"Director de Innovación",em:"j.ramirez@avianca.com",sc:88,d:40000},
+  {c:0,e:"BBVA México",s:"Banca",p:"México",ci:"CDMX",emp:25000,ct:"Isabella Moreno",cg:"Director de Innovación IA",em:"i.moreno@bbva.mx",sc:88,d:55000},
+  {c:0,e:"Banorte",s:"Banca",p:"México",ci:"Monterrey",emp:28000,ct:"Ricardo Lozano",cg:"CDO – Chief Digital Officer",em:"r.lozano@banorte.com",sc:86,d:58000},
+  {c:0,e:"Davivienda",s:"Banca",p:"Colombia",ci:"Bogotá",emp:13000,ct:"Catalina Vargas",cg:"CDO – Chief Data Officer",em:"c.vargas@davivienda.com",sc:85,d:42000},
+  {c:0,e:"Cemex",s:"Manufactura",p:"México",ci:"Monterrey",emp:43000,ct:"Francisco López",cg:"Chief Digital & IT Officer",em:"fj.lopez@cemex.com",sc:85,d:70000},
+  {c:0,e:"LATAM Airlines",s:"Aerolíneas",p:"Chile",ci:"Santiago",emp:32000,ct:"Andrés Fuentes",cg:"Director Digital & Data",em:"a.fuentes@latam.com",sc:84,d:62000},
+  {c:0,e:"Cementos Argos",s:"Manufactura",p:"Colombia",ci:"Medellín",emp:6500,ct:"Luis F. Montoya",cg:"Gerente de Innovación",em:"lf.montoya@argos.co",sc:82,d:38000},
+  {c:0,e:"Banco Santander Chile",s:"Banca",p:"Chile",ci:"Santiago",emp:9000,ct:"Camila Soto",cg:"Director de Innovación",em:"c.soto@santander.cl",sc:82,d:40000},
+  {c:0,e:"Grupo Nutresa",s:"Alimentos y Bebidas",p:"Colombia",ci:"Medellín",emp:45000,ct:"Adriana Restrepo",cg:"VP Digital y Tecnología",em:"a.restrepo@grupnutresa.com",sc:80,d:52000},
+  {c:0,e:"Liverpool",s:"Retail",p:"México",ci:"CDMX",emp:35000,ct:"Sofía Martínez",cg:"Gerente Digital & e-Commerce",em:"s.martinez@liverpool.com.mx",sc:80,d:45000},
+  {c:0,e:"Copa Airlines",s:"Aerolíneas",p:"Panamá",ci:"Ciudad de Panamá",emp:9500,ct:"Roberto Morales",cg:"Director Transformación Digital",em:"r.morales@copaair.com",sc:79,d:42000},
+  {c:0,e:"Interbank Perú",s:"Banca",p:"Perú",ci:"Lima",emp:8000,ct:"Lucía Mendoza",cg:"Gerente de Innovación",em:"l.mendoza@interbank.pe",sc:78,d:36000},
+  {c:0,e:"Naturgy",s:"Energía",p:"España",ci:"Barcelona",emp:7200,ct:"Pilar Sanz",cg:"CDO – Chief Digital Officer",em:"p.sanz@naturgy.com",sc:77,d:55000},
+  {c:1,e:"Santander España",s:"Banca",p:"España",ci:"Madrid",emp:200000,ct:"Miguel López",cg:"VP Transformación IA",em:"ml.lopez@santander.com",sc:92,d:120000},
+  {c:1,e:"Telefónica España",s:"Telecomunicaciones",p:"España",ci:"Madrid",emp:110000,ct:"Carmen Ruiz",cg:"Chief AI Officer",em:"c.ruiz@telefonica.com",sc:89,d:95000},
+  {c:1,e:"Inditex (Zara)",s:"Retail / Moda",p:"España",ci:"A Coruña",emp:162000,ct:"Beatriz González",cg:"Director Innovación Tecnológica",em:"b.gonzalez@inditex.com",sc:85,d:100000},
+  {c:1,e:"Cencosud",s:"Retail / Finanzas",p:"Chile",ci:"Santiago",emp:130000,ct:"Verónica Pérez",cg:"CTO Retail",em:"v.perez@cencosud.com",sc:84,d:85000},
+  {c:1,e:"Grupo Bimbo",s:"Alimentos",p:"México",ci:"CDMX",emp:140000,ct:"Daniel Hernández",cg:"Director de Innovación Digital",em:"d.hernandez@grupobimbo.com",sc:83,d:80000},
+  {c:2,e:"Grupo Sura",s:"Seguros / Finanzas",p:"Colombia",ci:"Medellín",emp:46000,ct:"María F. López",cg:"Chief Digital Officer",em:"mf.lopez@gruposura.com",sc:92,d:55000},
+  {c:2,e:"MercadoLibre",s:"E-commerce / Fintech",p:"Argentina",ci:"Buenos Aires",emp:45000,ct:"Santiago Ponce",cg:"VP de AI & Data",em:"s.ponce@mercadolibre.com",sc:90,d:90000},
+  {c:2,e:"Codelco",s:"Minería",p:"Chile",ci:"Santiago",emp:14000,ct:"Ricardo Núñez",cg:"VP Transformación Digital",em:"r.nunez@codelco.com",sc:89,d:75000},
+  {c:2,e:"Globant",s:"Tech / Consultoría",p:"Argentina",ci:"Buenos Aires",emp:27000,ct:"Ezequiel Torres",cg:"Director AI Practice",em:"e.torres@globant.com",sc:88,d:65000},
+  {c:2,e:"Grupo Éxito",s:"Retail",p:"Colombia",ci:"Medellín",emp:35000,ct:"Paula Herrera",cg:"Gerente Transformación Digital",em:"p.herrera@grupoexito.com",sc:87,d:50000},
+  {c:2,e:"Rappi",s:"Tech / Delivery",p:"Colombia",ci:"Bogotá",emp:5000,ct:"Andrea Vargas",cg:"VP de AI Engineering",em:"a.vargas@rappi.com",sc:87,d:48000},
+  {c:2,e:"Claro Colombia",s:"Telecomunicaciones",p:"Colombia",ci:"Bogotá",emp:15000,ct:"Roberto Peñaloza",cg:"Director de Tecnología",em:"r.penaloza@claro.com.co",sc:86,d:48000},
+  {c:2,e:"Falabella",s:"Retail / Finanzas",p:"Chile",ci:"Santiago",emp:60000,ct:"Javiera Rojas",cg:"Chief Technology Officer",em:"j.rojas@falabella.com",sc:86,d:58000},
+  {c:2,e:"MAPFRE",s:"Seguros",p:"España",ci:"Madrid",emp:35000,ct:"Antonio Jiménez",cg:"Director Digital e Innovación",em:"a.jimenez@mapfre.com",sc:83,d:60000},
+  {c:2,e:"Sonda",s:"TI / Consultoría",p:"Chile",ci:"Santiago",emp:22000,ct:"Rodrigo Contreras",cg:"VP de Soluciones IA",em:"r.contreras@sonda.com",sc:82,d:45000},
+  {c:2,e:"YPF",s:"Energía / Oil & Gas",p:"Argentina",ci:"Buenos Aires",emp:18000,ct:"Gustavo Rodríguez",cg:"Gerente Transformación Digital",em:"g.rodriguez@ypf.com",sc:81,d:68000},
+  {c:2,e:"El Corte Inglés",s:"Retail",p:"España",ci:"Madrid",emp:87000,ct:"Javier Blanco",cg:"Director Transformación Digital",em:"j.blanco@elcorteingles.es",sc:80,d:65000},
+  {c:2,e:"EPM",s:"Utilities / Energía",p:"Colombia",ci:"Medellín",emp:15000,ct:"Hernando Castro",cg:"Gerente Transformación Digital",em:"h.castro@epm.com.co",sc:78,d:60000},
+  {c:2,e:"Telecom Argentina",s:"Telecomunicaciones",p:"Argentina",ci:"Buenos Aires",emp:16000,ct:"Florencia Molina",cg:"Chief Digital Officer",em:"f.molina@telecom.com.ar",sc:78,d:42000},
+  {c:3,e:"Universidad de los Andes",s:"Educación Superior",p:"Colombia",ci:"Bogotá",emp:4000,ct:"Carlos A. Ospina",cg:"Vicerrector Digital",em:"c.ospina@uniandes.edu.co",sc:76,d:25000},
+  {c:3,e:"Porvenir (AFP)",s:"Pensiones / Finanzas",p:"Colombia",ci:"Bogotá",emp:3500,ct:"Mauricio Guzmán",cg:"Director de Tecnología",em:"m.guzman@porvenir.com.co",sc:75,d:28000},
+  {c:3,e:"Televisa Univisión",s:"Media / Entretenimiento",p:"México",ci:"CDMX",emp:12000,ct:"Valentina Cruz",cg:"VP Transformación Digital",em:"v.cruz@televisaunivision.com",sc:75,d:40000},
+  {c:3,e:"Grupo Clarín",s:"Media / Digital",p:"Argentina",ci:"Buenos Aires",emp:7000,ct:"Natalia Álvarez",cg:"Director Transformación Digital",em:"n.alvarez@grupoclarin.com",sc:74,d:30000},
+  {c:3,e:"Alpina",s:"Alimentos / Lácteos",p:"Colombia",ci:"Bogotá",emp:8000,ct:"Sandra Bermúdez",cg:"Gerente de Innovación",em:"s.bermudez@alpina.com",sc:72,d:28000},
+  {c:3,e:"Terpel",s:"Energía / Retail",p:"Colombia",ci:"Bogotá",emp:4000,ct:"Mariana Castro",cg:"VP de Transformación Digital",em:"m.castro@terpel.com",sc:71,d:24000},
+];
+
+// ─── STATE ────────────────────────────────────────────────────────────────
+let activeCluster = 'all';
+let searchTerm = '';
+let sortKey = 'score';
+let sortDir = -1;
+
+// ─── FORMAT HELPERS ───────────────────────────────────────────────────────
+const fmt = n => n >= 1000 ? `${(n/1000).toFixed(0)}K` : n;
+const fmtD = n => `$${(n/1000).toFixed(0)}K`;
+
+// ─── SCATTER PLOT ─────────────────────────────────────────────────────────
+function buildScatter(filterC) {
+  const traces = [0,1,2,3].map(ci => {
+    const pts = leads.filter(l => l.c === ci && (filterC === 'all' || filterC === ci));
+    return {
+      x: pts.map(l => l.sc),
+      y: pts.map(l => l.d),
+      mode: 'markers',
+      type: 'scatter',
+      name: CLUSTER_NAMES[ci],
+      marker: {
+        size: pts.map(l => Math.sqrt(l.emp) / 18),
+        color: CLUSTER_COLORS[ci],
+        opacity: 0.82,
+        line: { color: 'rgba(255,255,255,0.15)', width: 1 }
+      },
+      text: pts.map(l =>
+        `<b>${l.e}</b><br>` +
+        `Cluster: ${CLUSTER_NAMES[l.c]}<br>` +
+        `Score: ${l.sc} · Deal: ${fmtD(l.d)}<br>` +
+        `Empleados: ${l.emp.toLocaleString()}<br>` +
+        `${l.ct} · ${l.p}`
+      ),
+      hovertemplate: '%{text}<extra></extra>',
+      customdata: pts.map(l => l.c),
+    };
+  });
+
+  const layout = {
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'rgba(11,16,24,0.6)',
+    font: { family: "'IBM Plex Mono', monospace", color: '#5A6478', size: 10 },
+    margin: { l: 52, r: 10, t: 10, b: 44 },
+    xaxis: {
+      title: { text: 'Score', standoff: 8 },
+      range: [68, 98],
+      gridcolor: 'rgba(255,255,255,0.05)',
+      tickcolor: 'rgba(255,255,255,0.1)',
+      linecolor: 'rgba(255,255,255,0.05)',
+      zeroline: false,
+    },
+    yaxis: {
+      title: { text: 'Deal USD', standoff: 8 },
+      tickformat: '$,.0s',
+      gridcolor: 'rgba(255,255,255,0.05)',
+      tickcolor: 'rgba(255,255,255,0.1)',
+      linecolor: 'rgba(255,255,255,0.05)',
+      zeroline: false,
+    },
+    legend: {
+      bgcolor: 'rgba(0,0,0,0)',
+      bordercolor: 'rgba(255,255,255,0.08)',
+      borderwidth: 1,
+      font: { size: 10 },
+      x: 0.02, y: 0.98
+    },
+    hoverlabel: {
+      bgcolor: '#111827',
+      bordercolor: 'rgba(255,255,255,0.15)',
+      font: { family: "'IBM Plex Mono', monospace", size: 11, color: '#E8EDF5' }
+    }
+  };
+
+  Plotly.react('scatter', traces, layout, { responsive: true, displayModeBar: false });
+}
+
+// ─── DONUT ────────────────────────────────────────────────────────────────
+function buildDonut() {
+  const counts = [15, 5, 14, 6];
+  Plotly.react('donut', [{
+    type: 'pie',
+    values: counts,
+    labels: CLUSTER_NAMES,
+    hole: 0.62,
+    marker: { colors: CLUSTER_COLORS, line: { color: '#06090F', width: 2 } },
+    textinfo: 'none',
+    hovertemplate: '<b>%{label}</b><br>%{value} leads (%{percent})<extra></extra>',
+  }], {
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'transparent',
+    font: { family: "'IBM Plex Mono', monospace", color: '#5A6478', size: 10 },
+    margin: { l: 0, r: 0, t: 0, b: 0 },
+    showlegend: false,
+    annotations: [{
+      text: '<b>40</b><br>leads',
+      x: 0.5, y: 0.5,
+      showarrow: false,
+      font: { size: 13, color: '#E8EDF5', family: "'IBM Plex Mono', monospace" }
+    }],
+    hoverlabel: {
+      bgcolor: '#111827',
+      bordercolor: 'rgba(255,255,255,0.15)',
+      font: { family: "'IBM Plex Mono', monospace", size: 11, color: '#E8EDF5' }
+    }
+  }, { responsive: true, displayModeBar: false });
+}
+
+// ─── BAR ─────────────────────────────────────────────────────────────────
+function buildBar() {
+  const avgs = [49667, 96000, 59214, 29167];
+  Plotly.react('bar', [{
+    type: 'bar',
+    x: CLUSTER_NAMES.map(n => n.substring(0,10)+'…'),
+    y: avgs,
+    marker: {
+      color: CLUSTER_COLORS,
+      opacity: 0.85,
+    },
+    text: avgs.map(v => `$${(v/1000).toFixed(0)}K`),
+    textposition: 'outside',
+    textfont: { color: '#E8EDF5', size: 10, family: "'IBM Plex Mono', monospace" },
+    hovertemplate: '<b>%{x}</b><br>$%{y:,}<extra></extra>',
+  }], {
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'transparent',
+    font: { family: "'IBM Plex Mono', monospace", color: '#5A6478', size: 10 },
+    margin: { l: 10, r: 10, t: 24, b: 40 },
+    xaxis: { gridcolor: 'transparent', linecolor: 'transparent', tickcolor: 'transparent' },
+    yaxis: { visible: false },
+    bargap: 0.35,
+    hoverlabel: {
+      bgcolor: '#111827',
+      bordercolor: 'rgba(255,255,255,0.15)',
+      font: { family: "'IBM Plex Mono', monospace", size: 11, color: '#E8EDF5' }
+    }
+  }, { responsive: true, displayModeBar: false });
+}
+
+// ─── COUNTRY CHART ────────────────────────────────────────────────────────
+function buildCountryChart() {
+  const countries = [...new Set(leads.map(l => l.p))].sort();
+  const traces = [0,1,2,3].map(ci => {
+    const vals = countries.map(c => {
+      return leads.filter(l => l.p === c && l.c === ci).reduce((a,l) => a + l.d, 0);
+    });
+    return {
+      type: 'bar',
+      name: CLUSTER_NAMES[ci],
+      x: countries,
+      y: vals,
+      marker: { color: CLUSTER_COLORS[ci], opacity: 0.85 },
+      hovertemplate: `<b>${CLUSTER_NAMES[ci]}</b><br>%{x}: $%{y:,}<extra></extra>`,
+    };
+  });
+
+  Plotly.react('country-chart', traces, {
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'rgba(11,16,24,0.6)',
+    barmode: 'stack',
+    font: { family: "'IBM Plex Mono', monospace", color: '#5A6478', size: 10 },
+    margin: { l: 52, r: 10, t: 10, b: 36 },
+    xaxis: {
+      gridcolor: 'transparent',
+      linecolor: 'rgba(255,255,255,0.05)',
+      tickcolor: 'rgba(255,255,255,0.1)',
+    },
+    yaxis: {
+      gridcolor: 'rgba(255,255,255,0.05)',
+      tickcolor: 'rgba(255,255,255,0.1)',
+      linecolor: 'rgba(255,255,255,0.05)',
+      tickformat: '$,.0s',
+      zeroline: false,
+    },
+    legend: {
+      bgcolor: 'rgba(0,0,0,0)',
+      bordercolor: 'rgba(255,255,255,0.08)',
+      borderwidth: 1,
+      font: { size: 10 },
+      orientation: 'h',
+      x: 0, y: 1.12,
+    },
+    hoverlabel: {
+      bgcolor: '#111827',
+      bordercolor: 'rgba(255,255,255,0.15)',
+      font: { family: "'IBM Plex Mono', monospace", size: 11, color: '#E8EDF5' }
+    }
+  }, { responsive: true, displayModeBar: false });
+}
+
+// ─── TABLE ────────────────────────────────────────────────────────────────
+function getFiltered() {
+  return leads.filter(l => {
+    const clOk = activeCluster === 'all' || l.c === activeCluster;
+    const q = searchTerm.toLowerCase();
+    const srOk = !q ||
+      l.e.toLowerCase().includes(q) ||
+      l.p.toLowerCase().includes(q) ||
+      l.s.toLowerCase().includes(q) ||
+      l.ct.toLowerCase().includes(q);
+    return clOk && srOk;
+  }).sort((a,b) => {
+    let av, bv;
+    if (sortKey === 'score') { av=a.sc; bv=b.sc; }
+    else if (sortKey === 'deal') { av=a.d; bv=b.d; }
+    else if (sortKey === 'empleados') { av=a.emp; bv=b.emp; }
+    else if (sortKey === 'cluster') { av=a.c; bv=b.c; return (av-bv) * sortDir; }
+    else if (sortKey === 'empresa') { return a.e.localeCompare(b.e) * sortDir; }
+    else if (sortKey === 'pais') { return a.p.localeCompare(b.p) * sortDir; }
+    else if (sortKey === 'sector') { return a.s.localeCompare(b.s) * sortDir; }
+    else if (sortKey === 'contacto') { return a.ct.localeCompare(b.ct) * sortDir; }
+    else { av=a.sc; bv=b.sc; }
+    return (av - bv) * sortDir;
+  });
+}
+
+function renderTable() {
+  const rows = getFiltered();
+  const tbody = document.getElementById('table-body');
+
+  tbody.innerHTML = rows.map(l => {
+    const fillW = `${((l.sc - 70) / 30 * 100).toFixed(0)}%`;
+    const scoreColor = CLUSTER_COLORS[l.c];
+    return `
+      <tr>
+        <td>
+          <span class="cluster-pill" data-c="${l.c}">
+            <span class="pill-dot"></span>${CLUSTER_NAMES[l.c]}
+          </span>
+        </td>
+        <td class="td-empresa">${l.e}</td>
+        <td class="td-muted">${l.s}</td>
+        <td class="td-muted">${l.p}</td>
+        <td class="emp-val">${l.emp.toLocaleString()}</td>
+        <td>${l.ct}</td>
+        <td class="td-muted" style="max-width:200px;overflow:hidden;text-overflow:ellipsis">${l.cg}</td>
+        <td><a class="email-link" href="mailto:${l.em}">${l.em}</a></td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar">
+              <div class="score-bar-fill" style="width:${fillW};background:${scoreColor}"></div>
+            </div>
+            <span class="score-num" style="color:${scoreColor}">${l.sc}</span>
+          </div>
+        </td>
+        <td class="deal-val">${fmtD(l.d)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  document.getElementById('row-count').textContent =
+    `${rows.length} de 40 leads`;
+}
+
+function filterTable(c) {
+  activeCluster = c;
+  // Update filter buttons
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active-f', b.dataset.f == c);
+  });
+  // Update cluster cards
+  document.querySelectorAll('.cluster-card').forEach(card => {
+    card.classList.toggle('active', parseInt(card.dataset.c) === c);
+  });
+  // Rebuild scatter with filter
+  buildScatter(c);
+  renderTable();
+}
+
+function toggleSort(key) {
+  if (sortKey === key) sortDir *= -1;
+  else { sortKey = key; sortDir = -1; }
+  renderTable();
+}
+
+function applySort() {
+  const v = document.getElementById('sort-sel').value;
+  const map = {
+    'score-desc': ['score', -1],
+    'deal-desc': ['deal', -1],
+    'emp-desc': ['empleados', -1],
+    'cluster-asc': ['cluster', 1],
+    'empresa-asc': ['empresa', 1],
+  };
+  [sortKey, sortDir] = map[v];
+  renderTable();
+}
+
+// ─── SEARCH ───────────────────────────────────────────────────────────────
+document.getElementById('search').addEventListener('input', e => {
+  searchTerm = e.target.value;
+  renderTable();
+});
+
+// ─── HEADER STATS ─────────────────────────────────────────────────────────
+const totalPipeline = leads.reduce((a,l) => a+l.d, 0);
+const avgScore = (leads.reduce((a,l) => a+l.sc, 0) / leads.length).toFixed(1);
+document.getElementById('hdr-pipe').textContent =
+  '$' + (totalPipeline/1000000).toFixed(1) + 'M';
+document.getElementById('hdr-score').textContent = avgScore;
+
+// ─── INIT ─────────────────────────────────────────────────────────────────
+buildScatter('all');
+buildDonut();
+buildBar();
+buildCountryChart();
+renderTable();
+
+// Init filter buttons
+document.querySelectorAll('.filter-btn').forEach(b => {
+  if (b.dataset.f === 'all') b.classList.add('active-f');
+});
+</script>
+</body>
+</html>
